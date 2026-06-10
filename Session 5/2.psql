@@ -1,0 +1,9 @@
+SELECT COUNT(DISTINCT j.transaction_id) AS payment_count
+FROM transactions t
+JOIN transactions j
+ON t.merchant_id = j.merchant_id
+AND t.credit_card_id = j.credit_card_id
+AND t.amount = j.amount
+AND t.transaction_id < j.transaction_id
+AND j.transaction_timestamp <= t.transaction_timestamp + INTERVAL '10 minutes'
+AND j.transaction_timestamp > t.transaction_timestamp;
